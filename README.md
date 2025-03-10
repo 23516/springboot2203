@@ -1,39 +1,25 @@
 # springboot2203
 
 #### 介绍
-{**以下是 Gitee 平台说明，您可以替换此简介**
-Gitee 是 OSCHINA 推出的基于 Git 的代码托管平台（同时支持 SVN）。专为开发者提供稳定、高效、安全的云端软件开发协作平台
-无论是个人、团队、或是企业，都能够用 Gitee 实现代码托管、项目管理、协作开发。企业项目请看 [https://gitee.com/enterprises](https://gitee.com/enterprises)}
+本仓库为tyut软件开发03班作业提交仓库
 
-#### 软件架构
-软件架构说明
+#### 提交要求
 
+1.  各位同学自由组队，确认名单后，由组长fork老师仓库到组长的gitee仓库中
+2.  组长基于develop分支创建个人分支，命名要求：feat_zz_学号
+3.  组员基于组长的分支创建个人分支，命名要求：feat_zy_学号
+4.  组长和组员在各自的分支总结学习笔记，至少提交2次并合并到组长分支，内容围绕课程相关，格式不限
+5.  组长审核无误后，合并到develop分支，并且创建Pull Request,将小组develop合并到老师的develop分支
+6.  严禁抄袭！
 
-#### 安装教程
+#### 操作提示
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+1.  组长fork项目
+2.  全员创建分支
+3.  组长创建Pull Request
 
-#### 使用说明
+#### 考评方式
+1.  个人提交记录和贡献度
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
-
-#### 参与贡献
-
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
-
-
-#### 特技
-
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+#### 提交截止日期
+考试结束当周的周日下午18:00
