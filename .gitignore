@@ -2,6 +2,8 @@
 .vscode
 
 # IDEA files
+# 把.idea提交上去的是不是有病，别想着别人给你改
+# 自己撤回来重新提交去
 .idea
 
 # OSX dir files
