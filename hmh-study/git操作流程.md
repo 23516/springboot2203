@@ -1,25 +1,20 @@
 ```bash
-# 开发前切换到develop更新代码
-$ git checkout develop
-Switched to branch 'develop'
-Your branch is up to date with 'origin/develop'.
+# 开发前切换到组长分支更新代码
+$ git checkout feat_zz_6391
+
 # 拉新代码下来
-黄敏慧@LAPTOP-78IO4DR6 MINGW64 /d/springboot2203 (develop)
+黄敏慧@LAPTOP-78IO4DR6 MINGW64 /d/springboot2203 (feat_zz_6391)
 $ git pull
-From https://gitee.com/g23516/springboot2203
- * [new branch]      feat_zy_6318 -> origin/feat_zy_6318
- * [new branch]      feat_zy_6321 -> origin/feat_zy_6321 
- * [new branch]      桂圆壳    -> origin/桂圆壳
-Already up to date.
+
 
 # 切到自己分支
-黄敏慧@LAPTOP-78IO4DR6 MINGW64 /d/springboot2203 (develop)
+黄敏慧@LAPTOP-78IO4DR6 MINGW64 /d/springboot2203 (feat_zz_6391)
 $ git checkout feat_zy_6365
 Switched to branch 'feat_zy_6365'
 Your branch is up to date with 'origin/feat_zy_6365'.
-# 用自己分支合并develop新代码
+# 用自己分支合并组长新代码
 黄敏慧@LAPTOP-78IO4DR6 MINGW64 /d/springboot2203 (feat_zy_6365)
-$ git merge develop
+$ git merge feat_zz_6391
 
 # 把合并后的代码推到自己分支
 黄敏慧@LAPTOP-78IO4DR6 MINGW64 /d/springboot2203 (feat_zy_6365)
@@ -54,13 +49,12 @@ remote: Powered by GITEE.COM [1.1.5]
 remote: Set trace flag b24ba384
 To https://gitee.com/g23516/springboot2203.git
    c76ec7f..9dbe0e0  feat_zy_6365 -> feat_zy_6365
-# 切到develop分支
+# 切到组长分支
 黄敏慧@LAPTOP-78IO4DR6 MINGW64 /d/springboot2203 (feat_zy_6365)
-$ git checkout develop
-Switched to branch 'develop'
-Your branch is up to date with 'origin/develop'.
-# 用develop合并自己分支
-黄敏慧@LAPTOP-78IO4DR6 MINGW64 /d/springboot2203 (develop)
+$ git checkout feat_zz_6391
+
+# 用组长合并自己分支
+黄敏慧@LAPTOP-78IO4DR6 MINGW64 /d/springboot2203 (feat_zz_6391)
 $ git merge feat_zy_6365
 Updating c76ec7f..9dbe0e0
 Fast-forward
@@ -77,8 +71,8 @@ Fast-forward
  create mode 100644 .idea/vcs.xml
  create mode 100644 .idea/workspace.xml
  create mode 100644 "hmh-study/Git\345\255\246\344\271\240\347\254\224\350\256\260.md"
-# 把新develop推上去
-黄敏慧@LAPTOP-78IO4DR6 MINGW64 /d/springboot2203 (develop)
+# 把新代码推上去
+黄敏慧@LAPTOP-78IO4DR6 MINGW64 /d/springboot2203 (feat_zz_6391)
 $ git push
 Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
 remote: Powered by GITEE.COM [1.1.5]
@@ -87,7 +81,7 @@ To https://gitee.com/g23516/springboot2203.git
    c76ec7f..9dbe0e0  develop -> develop
 
 # 切回自己分支
-黄敏慧@LAPTOP-78IO4DR6 MINGW64 /d/springboot2203 (develop)
+黄敏慧@LAPTOP-78IO4DR6 MINGW64 /d/springboot2203 (feat_zz_6391)
 $ git checkout feat_zy_6365
 Switched to branch 'feat_zy_6365'
 Your branch is up to date with 'origin/feat_zy_6365'.
