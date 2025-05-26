@@ -1,0 +1,2 @@
+spring.application.name=boot3-02-demo
+server.port=9191
