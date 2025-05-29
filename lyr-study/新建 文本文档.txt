@@ -1,1 +1,267 @@
-555555
+bookmapper.java
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.itheima.chapter05.entity.EBook;
+public interface BookMapper extends BaseMapper<EBook> {
+}
+
+package com.itheima.chapter05.dao;
+bookrepository.java
+import com.itheima.chapter05.entity.Book;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+@Repository
+public interface BookRepository extends JpaRepository<Book,Integer> {
+    Book findByAuthorAndStatus(String author,String status);
+    @Modifying
+    @Transactional
+    @Query("delete from Book b where b.id = :id")
+    Integer deleteBookById(@Param("id")Integer id);
+}
+Userrepository.java
+package com.itheima.chapter05.dao;
+
+
+import com.itheima.chapter05.entity.User;
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
+@Repository
+public interface UserRepository extends CrudRepository<User,Integer> {
+}
+package com.itheima.chapter05.entity;
+book.java
+import javax.persistence.*;
+@Entity
+@Table(name="book")
+public class Book {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;        //图书编号
+    @Column(name="name")
+    private String name;       //图书名称
+    private String author;     //图书作者
+    private String press;      //图书出版社
+    private String status;     //图书状态
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getPress() {
+        return press;
+    }
+
+    public void setPress(String press) {
+        this.press = press;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public Book() {
+    }
+
+    public Book(Integer id, String name, String author, String press, String status) {
+        this.id = id;
+        this.name = name;
+        this.author = author;
+        this.press = press;
+        this.status = status;
+    }
+
+    @Override
+    public String toString() {
+        return "Book{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", author='" + author + '\'' +
+                ", press='" + press + '\'' +
+                ", status='" + status + '\'' +
+                '}';
+    }
+}
+package com.itheima.chapter05.entity;
+
+Ebook.java
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+@TableName("book")
+public class EBook {
+    @TableId(type = IdType.AUTO)
+    private Integer id;        //图书编号
+    private String name;       //图书名称
+    private String author;     //图书作者
+    private String press;      //图书出版社
+    private String status;     //图书状态
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getPress() {
+        return press;
+    }
+
+    public void setPress(String press) {
+        this.press = press;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public EBook() {
+    }
+
+    public EBook(Integer id, String name, String author, String press, String status) {
+        this.id = id;
+        this.name = name;
+        this.author = author;
+        this.press = press;
+        this.status = status;
+    }
+
+    @Override
+    public String toString() {
+        return "Book{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", author='" + author + '\'' +
+                ", press='" + press + '\'' +
+                ", status='" + status + '\'' +
+                '}';
+    }
+}
+package com.itheima.chapter05.entity;
+user.java
+import org.springframework.data.annotation.Id;
+import org.springframework.data.redis.core.RedisHash;
+import org.springframework.data.redis.core.index.Indexed;
+@RedisHash("user")
+public class User {
+    @Id
+private Integer id;
+    @Indexed
+private  String name;
+
+    public User() {
+    }
+
+    public User(Integer id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public String toString() {
+        return "User{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                '}';
+    }
+}
+Bookservice.java
+package com.itheima.chapter05.service;
+
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.itheima.chapter05.entity.EBook;
+public interface BookService  extends IService<EBook> {
+}
+Bookserviceiml.java
+package com.itheima.chapter05.service;
+
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.itheima.chapter05.dao.BookMapper;
+import com.itheima.chapter05.entity.EBook;
+import org.springframework.stereotype.Service;
+
+@Service
+public class BookServiceImpl extends ServiceImpl<BookMapper, EBook> implements BookService {
+}
+
+
+package com.itheima.chapter05;
+application.java
+import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+@MapperScan("com.itheima.chapter05.dao")
+@SpringBootApplication
+public class Chapter05Application {
+    public static void main(String[] args) {
+        SpringApplication.run(Chapter05Application.class, args);
+    }
+}
+
+
+
+雷雅茹今天的作业

@@ -32,3 +32,76 @@
       j=n-1,n-1,n-1(x)                              j=n-2(x)
     共执行n-2                                       共执行n-3
 n-2+n-3+.......+2+1(等差数列求和公式)
+------------------------------------------------------------------------------------------------
+//将数组中的两个顺序表的位置互换 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~··
+方法一
+#include <stdio.h>
+
+// 交换两个元素的值
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+// 逆置数组中指定区间的元素
+void reverse(int arr[], int start, int end) {
+    while (start < end) {
+        swap(&arr[start], &arr[end]);
+        start++;
+        end--;
+    }
+}
+
+// 实现两个顺序表位置互换
+void swapLists(int A[], int m, int n) {
+    // 整体逆置
+    reverse(A, 0, m + n - 1);
+    // 逆置前n个元素
+    reverse(A, 0, n - 1);
+    // 逆置后m个元素
+    reverse(A, n, m + n - 1);
+}
+
+int main() {
+    int m = 6;  // 假设m为3
+    int n = 4;  // 假设n为2
+    int A[m + n] = {1,2,3,4,5,6,10,11,12,13};  // 假设原数组A
+    swapLists(A, m, n);
+    for (int i = 0; i < m + n; i++) {
+        printf("%d ", A[i]);
+    }
+    return 0;
+}
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+方法二：
+/*#include <stdio.h>
+
+// 函数声明，实现两个顺序表位置互换
+void swapLists(int A[], int m, int n) {
+    int temp[m + n];
+    // 将(b1,b2,...,bn)复制到辅助数组temp的前n个位置
+    for (int i = 0; i < n; i++) {
+        temp[i] = A[m + i];
+    }
+    // 将(a1,a2,...,am)复制到辅助数组temp从第n个位置开始的后续m个位置
+    for (int i = 0; i < m; i++) {
+        temp[n + i] = A[i];
+    }
+    // 将辅助数组temp的内容复制回原数组A
+    for (int i = 0; i < m + n; i++) {
+        A[i] = temp[i];
+    }
+}
+
+int main() {
+    int m = 3;  // 假设m为3
+    int n = 2;  // 假设n为2
+    int A[m + n] = {1, 2, 3, 4, 5};  // 假设原数组A
+    swapLists(A, m, n);
+    for (int i = 0; i < m + n; i++) {
+        printf("%d ", A[i]);
+    }
+    return 0;
+}
